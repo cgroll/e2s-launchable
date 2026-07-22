@@ -1,0 +1,6 @@
+.git
+outputs/
+*.zarr
+*.png
+__pycache__/
+*.pyc

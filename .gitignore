@@ -1,0 +1,6 @@
+.env
+outputs/
+*.zarr
+*.png
+__pycache__/
+*.pyc
