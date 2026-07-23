@@ -5,7 +5,7 @@ echo "=== 1. Installing System Build Dependencies & CUDA 13.0 ==="
 sudo apt-get update
 
 # Install explicitly matched gcc-12 and g++-12
-sudo apt-get install -y build-essential gcc-12 g++-12 git wget curl
+sudo apt-get install -y build-essential gcc-12 g++-12 git wget curl libgeos-dev libproj-dev proj-bin
 
 # Move to home directory to ensure write permissions for temporary downloads
 cd ~
@@ -62,7 +62,7 @@ echo "=== 9. Installing Analysis Tools & Registering Jupyter Kernel ==="
 source $VIRTUAL_ENV/bin/activate
 
 # Install visualization tools and the kernel bridge
-uv pip install matplotlib xarray zarr ipykernel
+uv pip install matplotlib xarray zarr ipykernel cartopy
 
 # Register the environment as a recognizable Jupyter kernel for the Brev instance
 python -m ipykernel install --user --name=earth2studio --display-name "Python (Earth2Studio)"

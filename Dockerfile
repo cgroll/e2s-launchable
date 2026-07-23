@@ -5,7 +5,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 # === 1. System build deps & CUDA 13.0 toolkit ===
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        build-essential gcc-12 g++-12 git wget curl ca-certificates && \
+        build-essential gcc-12 g++-12 git wget curl ca-certificates \
+        libgeos-dev libproj-dev proj-bin && \
     update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100 && \
     update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 100 && \
     wget -q https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb && \
@@ -60,7 +61,7 @@ RUN uv pip install --no-build-isolation --no-deps \
 RUN uv pip install --no-build-isolation "earth2studio @ git+https://github.com/NVIDIA/earth2studio.git"
 
 # === 8. Analysis tools & Jupyter kernel ===
-RUN uv pip install matplotlib xarray zarr ipykernel jupyterlab && \
+RUN uv pip install matplotlib xarray zarr ipykernel jupyterlab cartopy && \
     python -m ipykernel install --user --name=earth2studio --display-name "Python (Earth2Studio)"
 
 ENV EARTH2STUDIO_CACHE=/root/.cache/earth2studio
