@@ -60,7 +60,7 @@ RUN uv pip install --no-build-isolation --no-deps \
 RUN uv pip install --no-build-isolation "earth2studio @ git+https://github.com/NVIDIA/earth2studio.git"
 
 # === 8. Analysis tools & Jupyter kernel ===
-RUN uv pip install matplotlib xarray zarr ipykernel && \
+RUN uv pip install matplotlib xarray zarr ipykernel jupyterlab && \
     python -m ipykernel install --user --name=earth2studio --display-name "Python (Earth2Studio)"
 
 ENV EARTH2STUDIO_CACHE=/root/.cache/earth2studio
