@@ -67,4 +67,4 @@ ENV EARTH2STUDIO_CACHE=/root/.cache/earth2studio
 ENV EARTH2STUDIO_MODEL_CACHE=/root/.cache/earth2studio/models
 
 WORKDIR /root/earth2studio-project
-CMD ["sleep", "infinity"]
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.token=", "--ServerApp.password="]
