@@ -1,3 +1,4 @@
+import numpy as np
 import torch
 import xarray as xr
 import matplotlib.pyplot as plt
@@ -10,9 +11,18 @@ from earth2studio.run import ensemble as run_ensemble
 from earth2studio.perturbation import SphericalGaussian
 
 MODEL = 'FCN3'
-N_ENSEMBLE = 50
+N_ENSEMBLE = 20
 N_STEPS = 30*4
 START_DATE = '2026-07-23T00:00:00'
+N_BATCH_SIZE = 10
+
+# Variables to keep in the zarr output. FCN3 still computes its full 72-variable
+# state internally at every step (it needs the whole state to roll forward), so
+# this only cuts storage/write time, not compute. Downstream (02_validate.py,
+# 03_validate_visualize.py, 04_analyse.py) only checks/plots whatever variables
+# are actually present, so trimming this list silently disables the checks that
+# depend on what's missing - see the printed [WARN] lines in 02_validate.py.
+OUTPUT_VARIABLES = ["u10m", "v10m", "t2m", "z500"]
 
 # 1. Load pre-trained FCN3 model
 print("Loading FCN3 model weights...")
@@ -45,6 +55,7 @@ run_ensemble(
     data=data,
     io=io,
     perturbation=perturbation,
-    batch_size=1,
+    batch_size=3,
+    output_coords={"variable": np.array(OUTPUT_VARIABLES)},
 )
 print(f"Ensemble forecast complete! Saved to {zarr_path}")
